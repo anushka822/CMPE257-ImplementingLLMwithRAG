@@ -114,11 +114,11 @@ def accuracy_table(models):
             n = len(data)
             accuracies.append(pct(data, "correct"))
         
-        rows.append([f"{m} (ours)", n] + accuracies)
+        rows.append([f"{m} (mine)", n] + accuracies)
 
     # One row per model from the paper, shown underneath mine
     for paper_model, paper_accuracies in NOISE_ACCURACY.items():
-        rows.append([f"{paper_model} (paper)", 300] + paper_accuracies)
+        rows.append([f"{paper_model} (authors)", 300] + paper_accuracies)
 
     save("noise_robustness", "Noise robustness: accuracy (%) by noise ratio", md_table(header, rows))
 
@@ -191,15 +191,15 @@ def rejection_table(models):
         
         # The judges verdicts
         judged = load(m, "rejection_judged")
-        rows.append([f"{m} (ours)", len(data), pct(data, "rejected"),
+        rows.append([f"{m} (mine)", len(data), pct(data, "rejected"),
                      pct(judged, "rejected_judge") if judged else None])
     
     for pm, (rej, rej_star) in REJECTION.items():
-        rows.append([f"{pm} (paper)", 300, rej, rej_star])
+        rows.append([f"{pm} (authors)", 300, rej, rej_star])
     
     save("negative_rejection", "Negative rejection (%)",
          md_table(["Model", "n", "Rej (exact match)", "Rej* (LLM judge)"], rows),
-         f"Rej* judge: {parameters.JUDGE_MODEL} (paper: gpt-3.5-turbo).")
+         f"Rej* judge: {parameters.JUDGE_MODEL} (authors: gpt-3.5-turbo).")
 
 # Just the closed book table, where th model was not given any answers
 def closed_book_table(models):
@@ -261,9 +261,9 @@ def figure(models):
     
     # the chatgpt line is just the authors results for that model. 
     ax.plot(rates, NOISE_ACCURACY["ChatGPT"], color=paper_color, lw=2, ls="--", marker="s", ms=5,
-            label="ChatGPT / gpt-3.5-turbo (paper)")
+            label="ChatGPT / gpt-3.5-turbo (authors)")
     
-    ax.annotate("ChatGPT (paper)", (rates[-1], NOISE_ACCURACY["ChatGPT"][-1]), xytext=(8, 0),
+    ax.annotate("ChatGPT (author)", (rates[-1], NOISE_ACCURACY["ChatGPT"][-1]), xytext=(8, 0),
                 textcoords="offset points", va="center", fontsize=8, color=muted)
     
     # our model resuls ploted. 
@@ -272,7 +272,7 @@ def figure(models):
         for noise_rate in rates:
             data = load(m, f"noise_{noise_rate}")
             ys.append(pct(data, "correct") if data else float("nan"))
-        ax.plot(rates, ys, color=colors[i], lw=2, marker=markers[i], ms=6, label=f"{m} (ours)")
+        ax.plot(rates, ys, color=colors[i], lw=2, marker=markers[i], ms=6, label=f"{m} (mine)")
 
     ax.set_xticks(rates)
     ax.set_xlabel("Noise ratio (share of the 5 documents that are noise)", color=ink)

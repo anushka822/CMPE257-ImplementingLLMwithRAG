@@ -1,8 +1,7 @@
 # Made the mistake of running the command on two different terminals. 
 # Leading to duplicate answers in the result folder. 
 # This file simply removes the duplicates (End results unaffected). 
-# Done to prevent paying for tokens again for reruning the experiment.
-
+# Needed it for results_firstRun. But I decided to re run the thing to get a clean slate. 
 
 import json
 import os
